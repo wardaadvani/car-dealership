@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ironclad Motors — Performance &amp; Classic Cars</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#15130F;
+    --panel:#1F1C16;
+    --panel-2:#272318;
+    --cream:#EDE6D6;
+    --cream-dim:#B7AF9C;
+    --rust:#C2491E;
+    --rust-dim:#8E3614;
+    --steel:#6B6A60;
+    --brass:#8C8568;
+    --line: rgba(237,230,214,0.14);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--black);
+    color:var(--cream);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+    margin:0;
+  }
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  :focus-visible{outline:2px solid var(--rust); outline-offset:3px;}
+
+  /* ===== NAV ===== */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 5vw;
+    background:linear-gradient(to bottom, rgba(21,19,15,0.95), rgba(21,19,15,0));
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-family:'Oswald',sans-serif; font-weight:700; font-size:19px; letter-spacing:0.04em;}
+  .brand .dot{width:9px;height:9px;background:var(--rust); border-radius:1px; transform:rotate(45deg);}
+  nav ul{display:flex; gap:34px; list-style:none; margin:0; padding:0; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; font-weight:500;}
+  nav ul a{opacity:0.8; transition:opacity .2s, color .2s;}
+  nav ul a:hover{opacity:1; color:var(--rust);}
+  .nav-cta{
+    border:1px solid var(--cream); padding:9px 18px; font-size:12px;
+    text-transform:uppercase; letter-spacing:0.1em; font-weight:600;
+    transition:background .2s, color .2s;
+  }
+  .nav-cta:hover{background:var(--cream); color:var(--black);}
+  @media (max-width:820px){ nav ul{display:none;} }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:0 5vw;
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      repeating-linear-gradient(115deg, transparent 0 78px, var(--line) 78px 79px),
+      radial-gradient(circle at 82% 30%, rgba(194,73,30,0.16), transparent 55%);
+    pointer-events:none;
+  }
+  .hero-eyebrow{
+    font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.18em;
+    color:var(--rust); text-transform:uppercase; margin-bottom:22px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .hero-eyebrow::before{content:""; width:28px; height:1px; background:var(--rust);}
+  h1.headline{
+    font-size:clamp(54px, 11vw, 142px);
+    line-height:0.92;
+    font-weight:700;
+    max-width:1100px;
+  }
+  h1.headline em{ font-style:normal; color:var(--rust); }
+  .hero-sub{
+    margin-top:26px; max-width:480px; font-size:16px; line-height:1.6; color:var(--cream-dim);
+  }
+  .hero-actions{ margin-top:38px; display:flex; gap:16px; flex-wrap:wrap; align-items:center;}
+  .btn-primary{
+    background:var(--rust); color:var(--black); font-weight:600; font-size:13px;
+    text-transform:uppercase; letter-spacing:0.08em; padding:15px 28px;
+    transition:background .2s, transform .15s;
+    border:1px solid var(--rust);
+  }
+  .btn-primary:hover{ background:#D9551F; transform:translateY(-1px);}
+  .btn-ghost{
+    font-size:13px; text-transform:uppercase; letter-spacing:0.08em; font-weight:600;
+    padding:15px 10px; border-bottom:1px solid var(--cream-dim);
+    transition:border-color .2s, color .2s;
+  }
+  .btn-ghost:hover{ border-color:var(--rust); color:var(--rust); }
+
+  .hero-stats{
+    position:absolute; right:5vw; bottom:48px; display:flex; gap:46px;
+  }
+  .hero-stats div{ text-align:right; }
+  .hero-stats .num{ font-family:'Oswald',sans-serif; font-size:34px; font-weight:600; color:var(--cream);}
+  .hero-stats .lbl{ font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--steel); margin-top:4px;}
+  @media (max-width:760px){ .hero-stats{display:none;} }
+
+  /* ===== SECTION SHELL ===== */
+  section{ padding:110px 5vw; position:relative; }
+  .section-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:30px; margin-bottom:60px; flex-wrap:wrap;}
+  .section-head .tag{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--rust); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:14px; display:block;}
+  .section-head h2{ font-size:clamp(34px,5vw,54px); font-weight:600; max-width:640px; line-height:1.05;}
+  .section-head p{ max-width:340px; color:var(--cream-dim); font-size:15px; line-height:1.6; }
+
+  /* ===== INVENTORY: window-sticker tags ===== */
+  #inventory{ background:var(--panel); border-bottom:1px solid var(--line); }
+  .lot{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:34px;
+  }
+  @media (max-width:980px){ .lot{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:680px){ .lot{grid-template-columns:1fr;} }
+
+  .tag{
+    background:var(--cream);
+    color:var(--black);
+    border-radius:3px;
+    position:relative;
+    padding:0;
+    transform:rotate(var(--tilt,-1.2deg));
+    transition:transform .35s ease, box-shadow .35s ease;
+    box-shadow:0 14px 30px rgba(0,0,0,0.35);
+  }
+  .tag:hover{ transform:rotate(0deg) translateY(-6px); box-shadow:0 22px 40px rgba(0,0,0,0.45);}
+  .tag:nth-child(2){ --tilt:1deg; }
+  .tag:nth-child(3){ --tilt:-0.6deg; }
+  .tag:nth-child(4){ --tilt:0.8deg; }
+  .tag:nth-child(5){ --tilt:-1deg; }
+  .tag:nth-child(6){ --tilt:1.3deg; }
+  .tag-string{
+    position:absolute; top:-26px; left:50%; transform:translateX(-50%);
+    width:1px; height:28px; background:var(--steel);
+  }
+  .tag-hole{
+    position:absolute; top:14px; left:50%; transform:translateX(-50%);
+    width:14px; height:14px; border-radius:50%;
+    background:var(--panel);
+    box-shadow:0 0 0 3px var(--cream) inset;
+  }
+  .tag::after{
+    content:"";
+    position:absolute; inset:0; border-radius:3px;
+    background-image: radial-gradient(circle, var(--panel) 2.5px, transparent 2.6px);
+    background-size: 14px 14px;
+    background-position: -7px -7px;
+    opacity:0; /* perforation effect kept subtle/off to avoid noise */
+  }
+  .tag-body{ padding:42px 26px 26px; }
+  .tag-icon{ width:100%; height:84px; margin-bottom:18px; }
+  .tag-icon svg{ width:100%; height:100%; }
+  .tag-make{ font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--rust-dim); }
+  .tag-name{ font-family:'Oswald',sans-serif; font-size:25px; font-weight:600; text-transform:uppercase; margin:4px 0 16px; line-height:1.1;}
+  .tag-specs{ display:grid; grid-template-columns:1fr 1fr; gap:9px 14px; font-family:'JetBrains Mono',monospace; font-size:12px; border-top:1px dashed var(--steel); padding-top:14px;}
+  .tag-specs div span{ display:block; color:var(--steel); font-size:10px; text-transform:uppercase; letter-spacing:0.06em;}
+  .tag-specs div b{ font-weight:700; }
+  .tag-price{
+    margin-top:18px; display:flex; justify-content:space-between; align-items:center;
+    border-top:1px solid var(--steel); padding-top:14px;
+  }
+  .tag-price .price{ font-family:'Oswald',sans-serif; font-size:24px; font-weight:700; }
+  .stamp{
+    font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:700;
+    color:var(--rust); border:1.5px solid var(--rust); padding:4px 8px;
+    transform:rotate(-8deg); letter-spacing:0.05em; border-radius:2px;
+  }
+
+  /* ===== PROCESS ===== */
+  #process{ background:var(--black); }
+  .steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .step{ background:var(--black); padding:34px 26px; min-height:230px; display:flex; flex-direction:column; justify-content:space-between;}
+  .step .mark{ font-family:'JetBrains Mono',monospace; color:var(--rust); font-size:13px;}
+  .step h3{ font-size:19px; font-weight:600; margin-top:18px; line-height:1.2;}
+  .step p{ font-size:13.5px; color:var(--cream-dim); margin-top:10px; line-height:1.55;}
+  @media (max-width:900px){ .steps{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ .steps{grid-template-columns:1fr;} }
+
+  /* ===== TRADE-IN / CTA BAND ===== */
+  #band{
+    background:var(--rust); color:var(--black);
+    padding:90px 5vw;
+    display:flex; align-items:center; justify-content:space-between; gap:30px; flex-wrap:wrap;
+  }
+  #band h2{ font-size:clamp(32px,5vw,52px); font-weight:700; max-width:600px; line-height:1.05;}
+  #band .btn-dark{
+    background:var(--black); color:var(--cream); font-weight:600; font-size:13px;
+    text-transform:uppercase; letter-spacing:0.08em; padding:17px 30px;
+    transition:transform .15s;
+    white-space:nowrap;
+  }
+  #band .btn-dark:hover{ transform:translateY(-2px); }
+
+  /* ===== REVIEWS ===== */
+  #reviews{ background:var(--panel); border-top:1px solid var(--line); }
+  .reviews-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .review{ background:var(--panel-2); padding:34px 28px;}
+  .review .stars{ color:var(--rust); font-size:14px; letter-spacing:2px;}
+  .review p{ font-size:14.5px; line-height:1.7; color:var(--cream); margin:18px 0 20px;}
+  .review .who{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--steel); text-transform:uppercase; letter-spacing:0.06em;}
+  @media (max-width:900px){ .reviews-grid{grid-template-columns:1fr;} }
+
+  /* ===== FOOTER ===== */
+  footer{ background:var(--black); padding:60px 5vw 30px; border-top:1px solid var(--line);}
+  .foot-top{ display:flex; justify-content:space-between; gap:40px; flex-wrap:wrap; padding-bottom:40px; border-bottom:1px solid var(--line);}
+  .foot-col h4{ font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--steel); margin-bottom:16px;}
+  .foot-col div, .foot-col a{ font-size:14px; color:var(--cream-dim); margin-bottom:8px; display:block;}
+  .foot-col a:hover{ color:var(--rust); }
+  .foot-bottom{ display:flex; justify-content:space-between; padding-top:24px; font-size:12px; color:var(--steel); flex-wrap:wrap; gap:10px;}
+
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand"><span class="dot"></span>IRONCLAD MOTORS</div>
+  <ul>
+    <li><a href="#inventory">Inventory</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+  <a class="nav-cta" href="#inventory">View Lot</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-eyebrow">EST. 1994 — TRI-CITY AUTO ROW</div>
+  <h1 class="headline">BUILT TO<br><em>OUTLAST</em> THE LOT.</h1>
+  <p class="hero-sub">Every car on our lot passes a 112-point inspection before it gets a price tag. No mystery history, no surprise repairs — just a straight answer on what you're buying.</p>
+  <div class="hero-actions">
+    <a class="btn-primary" href="#inventory">Browse the Lot</a>
+    <a class="btn-ghost" href="#process">How we inspect →</a>
+  </div>
+  <div class="hero-stats">
+    <div><div class="num">112-pt</div><div class="lbl">Inspection</div></div>
+    <div><div class="num">7 Day</div><div class="lbl">Return Window</div></div>
+    <div><div class="num">31 Yrs</div><div class="lbl">On This Lot</div></div>
+  </div>
+</section>
+
+<section id="inventory">
+  <div class="section-head reveal">
+    <div>
+      <span class="tag">CURRENT LOT — UPDATED WEEKLY</span>
+      <h2>Six on the lot<br>right now.</h2>
+    </div>
+    <p>Every listing below is what's actually parked outside — not stock photos of a trim level. Tags update the day a car sells.</p>
+  </div>
+
+  <div class="lot">
+
+    <div class="tag reveal">
+      <div class="tag-string"></div><div class="tag-hole"></div>
+      <div class="tag-body">
+        <div class="tag-icon">
+          <svg viewBox="0 0 200 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 60 L26 38 Q40 26 64 26 L120 26 Q140 26 152 40 L190 50 L190 60" stroke="#15130F" stroke-width="3" stroke-linejoin="round"/>
+            <line x1="10" y1="60" x2="190" y2="60" stroke="#15130F" stroke-width="3"/>
+            <circle cx="50" cy="62" r="11" stroke="#15130F" stroke-width="3" fill="#EDE6D6"/>
+            <circle cx="150" cy="62" r="11" stroke="#15130F" stroke-width="3" fill="#EDE6D6"/>
+            <line x1="64" y1="26" x2="58" y2="44" stroke="#15130F" stroke-width="2"/>
+            <line x1="120" y1="26" x2="126" y2="44" stroke="#15130F" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="tag-make">COUPE / RWD</div>
+        <div class="tag-name">'71 Charger R/T</div>
+        <div class="tag-specs">
+          <div><span>Mileage</span><b>61,200 mi</b></div>
+          <div><span>Engine</span><b>440 V8</b></div>
+          <div><span>Trans</span><b>4-Spd Man</b></div>
+          <div><span>Color</span><b>Plum Crazy</b></div>
+        </div>
+        <div class="tag-price"><span class="price">$58,900</span><span class="stamp">PASSED</span></div>
+      </div>
+    </div>
+
+    <div class="tag reveal">
+      <div class="tag-string"></div><div class="tag-hole"></div>
+      <div class="tag-body">
+        <div class="tag-icon">
+          <svg viewBox="0 0 200 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 58 L20 36 Q34 24 60 24 L130 24 Q150 24 168 40 L192 52 L192 58" stroke="#15130F" stroke-width="3" stroke-linejoin="round"/>
+            <line x1="8" y1="58" x2="192" y2="58" stroke="#15130F" stroke-width="3"/>
+            <circle cx="48" cy="60" r="12" stroke="#15130F" stroke-width="3" fill="#EDE6D6"/>
+            <circle cx="155" cy="60" r="12" stroke="#15130F" stroke-width="3" fill="#EDE6D6"/>
+            <rect x="60" y="28" width="68" height="16" stroke="#15130F" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="tag-make">SEDAN / AWD</div>
+        <div class="tag-name">'24 Audi A6</div>
+        <div class="tag-specs">
+          <div><span>Mileage</span><b>8,400 mi</b></div>
+          <div><span>Engine</span><b>2.0T I4</b></div>
+          <div><span>Trans</span><b>Auto CVT</b></div>
+          <div><span>Color</span><b>Glacier White</b></div>
+        </div>
+        <div class="tag-price"><span class="price">$41,250</span><span class="stamp">PASSED</span></div>
+      </div>
+    </div>
+
+    <div class="tag reveal">
+      <div class="tag-string"></div><div class="tag-hole"></div>
+      <div class="tag-body">
+        <div class="tag-icon">
+          <svg viewBox="0 0 200 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 60 L6 34 L70 34 L84 22 L150 22 L150 34 L194 34 L194 60" stroke="#15130F" stroke-width="3" stroke-linejoin="round"/>
+            <line x1="6" y1="60" x2="194" y2="60" stroke="#15130F" stroke-width="3"/>
+            <circle cx="44" cy="62" r="11" stroke="#15130F" stroke-width="3" fill="#EDE6D6"/>
+            <circle cx="158" cy="62" r="11" stroke="#15130F" stroke-width="3" fill="#EDE6D6"/>
+            <line x1="150" y1="34" x2="150" y2="60" stroke="#15130F" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="tag-make">PICKUP / 4x4</div>
+        <div class="tag-name">'21 F-150 Lariat</div>
+        <div class="tag-specs">
+          <div><span>Mileage</span><b>34,800 mi</b></div>
+          <div><span>Engine</span><b>3.5L EcoBoost</b></div>
+          <div><span>Trans</span><b>Auto 10spd</b></div>
+          <div><span>Color</span><b>Antimatter Blue</b></div>
+        </div>
+        <div class="tag-price"><span class="price">$39,400</span><span class="stamp">PASSED</span></div>
+      </div>
+    </div>
+
+    <div class="tag reveal">
+      <div class="tag-string"></div><div class="tag-hole"></div>
+      <div class="tag-body">
+        <div class="tag-icon">
+          <svg viewBox="0 0 200 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 56 L30 30 Q42 22 60 22 L100 22 Q122 22 140 34 L186 48 L186 56" stroke="#15130F" stroke-width="3" stroke-linejoin="round"/>
+            <line x1="14" y1="56" x2="186" y2="56" stroke="#15130F" stroke-width="3"/>
+            <circle cx="52" cy="58" r="10" stroke="#15130F" stroke-width="3" fill="#EDE6D6"/>
+            <circle cx="148" cy="58" r="10" stroke="#15130F" stroke-width="3" fill="#EDE6D6"/>
+            <path d="M60 22 Q66 36 60 56" stroke="#15130F" stroke-width="2" fill="none"/>
+          </svg>
+        </div>
+        <div class="tag-make">COUPE / RWD</div>
+        <div class="tag-name">'89 911 Carrera</div>
+        <div class="tag-specs">
+          <div><span>Mileage</span><b>72,100 mi</b></div>
+          <div><span>Engine</span><b>3.2L Flat-6</b></div>
+          <div><span>Trans</span><b>5-Spd Man</b></div>
+          <div><span>Color</span><b>Guards Red</b></div>
+        </div>
+        <div class="tag-price"><span class="price">$64,750</span><span class="stamp">PASSED</span></div>
+      </div>
+    </div>
+
+    <div class="tag reveal">
+      <div class="tag-string"></div><div class="tag-hole"></div>
+      <div class="tag-body">
+        <div class="tag-icon">
+          <svg viewBox="0 0 200 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 58 L18 32 Q30 22 56 22 L142 22 Q166 22 176 34 L192 50 L192 58" stroke="#15130F" stroke-width="3" stroke-linejoin="round"/>
+            <line x1="10" y1="58" x2="192" y2="58" stroke="#15130F" stroke-width="3"/>
+            <circle cx="50" cy="60" r="12" stroke="#15130F" stroke-width="3" fill="#EDE6D6"/>
+            <circle cx="152" cy="60" r="12" stroke="#15130F" stroke-width="3" fill="#EDE6D6"/>
+            <rect x="62" y="26" width="78" height="14" stroke="#15130F" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="tag-make">SUV / AWD</div>
+        <div class="tag-name">'23 Telluride</div>
+        <div class="tag-specs">
+          <div><span>Mileage</span><b>14,900 mi</b></div>
+          <div><span>Engine</span><b>3.8L V6</b></div>
+          <div><span>Trans</span><b>Auto 8spd</b></div>
+          <div><span>Color</span><b>Smoke Gray</b></div>
+        </div>
+        <div class="tag-price"><span class="price">$36,800</span><span class="stamp">PASSED</span></div>
+      </div>
+    </div>
+
+    <div class="tag reveal">
+      <div class="tag-string"></div><div class="tag-hole"></div>
+      <div class="tag-body">
+        <div class="tag-icon">
+          <svg viewBox="0 0 200 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 58 L24 34 Q36 24 58 24 L118 24 Q138 24 150 36 L188 50 L188 58" stroke="#15130F" stroke-width="3" stroke-linejoin="round"/>
+            <line x1="12" y1="58" x2="188" y2="58" stroke="#15130F" stroke-width="3"/>
+            <circle cx="48" cy="60" r="11" stroke="#15130F" stroke-width="3" fill="#EDE6D6"/>
+            <circle cx="152" cy="60" r="11" stroke="#15130F" stroke-width="3" fill="#EDE6D6"/>
+            <line x1="58" y1="24" x2="50" y2="44" stroke="#15130F" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="tag-make">COUPE / FWD</div>
+        <div class="tag-name">'19 Civic Type R</div>
+        <div class="tag-specs">
+          <div><span>Mileage</span><b>28,300 mi</b></div>
+          <div><span>Engine</span><b>2.0L Turbo I4</b></div>
+          <div><span>Trans</span><b>6-Spd Man</b></div>
+          <div><span>Color</span><b>Championship White</b></div>
+        </div>
+        <div class="tag-price"><span class="price">$32,100</span><span class="stamp">PASSED</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="process">
+  <div class="section-head reveal">
+    <div>
+      <span class="tag">THE 112-POINT CHECK</span>
+      <h2>What happens before<br>a price goes on the glass.</h2>
+    </div>
+    <p>Same process for a $9,000 commuter and a $60,000 classic. Nothing leaves the shop floor until it clears all four stages.</p>
+  </div>
+  <div class="steps">
+    <div class="step reveal">
+      <span class="mark">01 / INTAKE</span>
+      <div>
+        <h3>Title &amp; history pull</h3>
+        <p>Full VIN history, lien check, and odometer verification before the car is even washed.</p>
+      </div>
+    </div>
+    <div class="step reveal">
+      <span class="mark">02 / TEARDOWN</span>
+      <div>
+        <h3>Mechanical inspection</h3>
+        <p>Engine, transmission, suspension, and brakes checked on the lift by a certified tech.</p>
+      </div>
+    </div>
+    <div class="step reveal">
+      <span class="mark">03 / ROAD</span>
+      <div>
+        <h3>40-mile test drive</h3>
+        <p>Highway, city, and stop-and-go conditions to catch what a parking lot test won't.</p>
+      </div>
+    </div>
+    <div class="step reveal">
+      <span class="mark">04 / SIGN-OFF</span>
+      <div>
+        <h3>Detail &amp; tag</h3>
+        <p>Full report goes on file, the car gets detailed, and the window tag gets written by hand.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="band">
+  <h2>Got a trade-in?<br>We'll appraise it on the spot.</h2>
+  <a class="btn-dark" href="#visit">Book an Appraisal</a>
+</section>
+
+<section id="reviews">
+  <div class="section-head reveal">
+    <div>
+      <span class="tag">FROM THE LOT</span>
+      <h2>What buyers say<br>after they drive off.</h2>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review reveal">
+      <div class="stars">★★★★★</div>
+      <p>Showed me the actual inspection report before I asked. Bought the Charger two years ago, still runs like the day I picked it up.</p>
+      <div class="who">— D. Farrow, Charger R/T owner</div>
+    </div>
+    <div class="review reveal">
+      <div class="stars">★★★★★</div>
+      <p>Traded in my old truck same morning I bought the F-150. Appraisal took fifteen minutes, no lowball.</p>
+      <div class="who">— M. Quintero, F-150 owner</div>
+    </div>
+    <div class="review reveal">
+      <div class="stars">★★★★★</div>
+      <p>First dealership that didn't flinch when I asked to see the lift inspection myself. Civic's been flawless since.</p>
+      <div class="who">— J. Alvi, Civic Type R owner</div>
+    </div>
+  </div>
+</section>
+
+<footer id="visit">
+  <div class="foot-top">
+    <div class="foot-col">
+      <h4>Visit the Lot</h4>
+      <div>4180 Auto Row Blvd</div>
+      <div>Karachi, Sindh</div>
+      <div>Mon–Sat, 9am–7pm</div>
+    </div>
+    <div class="foot-col">
+      <h4>Talk to Sales</h4>
+      <a href="tel:+9210000000000">+92 100 000 0000</a>
+      <a href="mailto:sales@ironcladmotors.example">sales@ironcladmotors.example</a>
+    </div>
+    <div class="foot-col">
+      <h4>Site</h4>
+      <a href="#inventory">Inventory</a>
+      <a href="#process">Process</a>
+      <a href="#reviews">Reviews</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div>© 2026 Ironclad Motors. All cars sold as inspected.</div>
+    <div>Lot updated weekly</div>
+  </div>
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target);} });
+  }, {threshold:0.15});
+  els.forEach(el=>obs.observe(el));
+</script>
+
+</body>
+</html>
